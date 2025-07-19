@@ -47,7 +47,7 @@ const verifyFirebaseToken = async (req, res, next) => {
 
     try {
         const decodedToken = await admin.auth().verifyIdToken(idToken);
-        req.firebaseUser = decodedToken; // You can now access user info in `req.user`
+        req.firebaseUser = decodedToken;
         next();
     } catch (error) {
         console.error('Token verification failed:', error);

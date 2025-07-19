@@ -67,7 +67,7 @@ async function run() {
 
 
 
-        app.post('/add-food', verifyFirebaseToken, async (req, res) => {
+        app.post('/add-food', async (req, res) => {
             const data = req.body;
             const result = await foodsCollection.insertOne(data)
             res.send(result);
@@ -83,7 +83,7 @@ async function run() {
         })
 
         // Get single food by id
-        app.get('/food/:id', verifyFirebaseToken, async (req, res) => {
+        app.get('/food/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) };
             const food = await foodsCollection.findOne(query);
@@ -181,7 +181,6 @@ app.get("/", async (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server is listening on port ${PORT}`);
 });
-
 
 
 

@@ -67,7 +67,7 @@ async function run() {
 
 
 
-        app.post('/add-food', async (req, res) => {
+        app.post('/add-food', verifyFirebaseToken, async (req, res) => {
             const data = req.body;
             const result = await foodsCollection.insertOne(data)
             res.send(result);
@@ -83,7 +83,7 @@ async function run() {
         })
 
         // Get single food by id
-        app.get('/food/:id', async (req, res) => {
+        app.get('/food/:id', verifyFirebaseToken, async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) };
             const food = await foodsCollection.findOne(query);
@@ -91,7 +91,7 @@ async function run() {
         });
 
         // Update food to requested status with notes and requester email
-        app.patch('/request/:id', async (req, res) => {
+        app.patch('/request/:id', verifyFirebaseToken, async (req, res) => {
             const id = req.params.id;
             const update = {
                 status: "requested",
@@ -108,7 +108,7 @@ async function run() {
 
 
 
-        app.get('/my-food-request', async (req, res) => {
+        app.get('/my-food-request', verifyFirebaseToken, async (req, res) => {
             const email = req.query.email;
 
             if (!email) {
@@ -121,7 +121,7 @@ async function run() {
             res.send(requestedFoods);
         });
 
-        app.get('/my-foods', async (req, res) => {
+        app.get('/my-foods', verifyFirebaseToken, async (req, res) => {
             const email = req.query.email;
             const foods = await foodsCollection.find({ donorEmail: email }).toArray();
             res.send(foods);
@@ -129,7 +129,7 @@ async function run() {
 
 
 
-        app.put('/food/:id', async (req, res) => {
+        app.put('/food/:id', verifyFirebaseToken, async (req, res) => {
             const id = req.params.id;
             const updatedData = req.body;
 
@@ -143,20 +143,20 @@ async function run() {
 
 
 
-        app.delete('/foods/:id', async (req, res) => {
+        app.delete('/foods/:id', verifyFirebaseToken, async (req, res) => {
             const id = req.params.id;
             const result = await foodsCollection.deleteOne({ _id: new ObjectId(id) });
             res.send(result);
         });
 
 
-        // app.get('/featured-foods', async (req, res) => {
-        //     const query = { status: "available" }
-        //     const cursor = booksCollection.find(query).sort({ createdAt: -1 }).limit(4);
-        //     const result = await cursor.toArray();
-        //     res.send(result);
+        app.get('/featured-foods', async (req, res) => {
+            const query = { status: "available" }
+            const cursor = booksCollection.find(query).sort({ createdAt: -1 }).limit(6);
+            const result = await cursor.toArray();
+            res.send(result);
 
-        // })
+        })
 
 
 
@@ -181,7 +181,6 @@ app.get("/", async (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server is listening on port ${PORT}`);
 });
-
 
 
 

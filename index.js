@@ -152,7 +152,7 @@ async function run() {
 
         app.get('/featured-foods', async (req, res) => {
             const query = { status: "available" }
-            const cursor = booksCollection.find(query).sort({ createdAt: -1 }).limit(6);
+            const cursor = foodsCollection.find(query).sort({ quantity: -1 }).limit(6);
             const result = await cursor.toArray();
             res.send(result);
 
